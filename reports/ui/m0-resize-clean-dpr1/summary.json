@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 0,
+ "results": [
+  {
+   "interaction": "i18_resize_projection_picking",
+   "pass": false,
+   "detail": "target fof_halo:0 initial (627.9,540.4)->{'category': 'particle', 'id': 3129}; repeated current-coordinate picks=[{'viewport': [960, 540], 'projected': [538.1375402325492, 219.92280728611271], 'selected': {'category': 'particle', 'id': 3129}, 'visible': True}, {'viewport': [1920, 1080], 'projected': [627.8547613541244, 540.424645890789], 'selected': {'category': 'particle', 'id': 3129}, 'visible': True}, {'viewport': [960, 540], 'projected': [538.1375402325492, 219.92280728611271], 'selected': {'category': 'particle', 'id': 3129}, 'visible': True}, {'viewport': [1920, 1080], 'projected': [627.8547613541244, 540.424645890789], 'selected': {'category': 'particle', 'id': 3129}, 'visible': True}]; dimension records=[{'w': 960, 'h': 293, 'dpr': 1, 'cssW': 960, 'cssH': 293.203125, 'eventW': 640, 'eventH': 360, 'gpuW': 960, 'gpuH': 293, 'drawW': 960, 'drawH': 293, 'viewport': [0, 0, 960, 293], 'backend': 'WebGL2', 'rendererW': 960, 'rendererH': 293}, {'w': 970, 'h': 720, 'dpr': 1, 'cssW': 1350, 'cssH': 1002, 'eventW': 640, 'eventH': 360, 'gpuW': 970, 'gpuH': 720, 'drawW': 970, 'drawH': 720, 'viewport': [0, 0, 970, 720], 'backend': 'WebGL2', 'rendererW': 970, 'rendererH': 720}, {'w': 960, ",
+   "check_started_unix_s": 1797947974.4802966,
+   "check_ended_unix_s": 1797947978.7056603,
+   "check_duration_s": 4.225
+  }
+ ]
+}

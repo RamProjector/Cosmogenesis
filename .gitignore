@@ -1,0 +1,24 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Scratch / simulation run outputs
+/runs/
+*.tmp
+*.bak
+
+# Local caches & tool extracts (never commit)
+/.cache/
+/.cargo/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# generated archives
+dist/
+# python scratch
+__pycache__/
+*.pyc

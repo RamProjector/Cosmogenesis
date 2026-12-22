@@ -1,0 +1,48 @@
+[package]
+name = "cosmogenesis-cli"
+description = "Command-line interface for validating COSMOGENESIS universe configurations, generating initial snapshots, running/stepping/resuming simulations, inspecting snapshots, computing stats, and exporting data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cosmogenesis"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+cosmogenesis-engine.workspace = true
+cosmogenesis-gravity.workspace = true
+cosmogenesis-initial-conditions.workspace = true
+cosmogenesis-matter.workspace = true
+cosmogenesis-storage.workspace = true
+cosmogenesis-structure.workspace = true
+cosmogenesis-universe.workspace = true
+serde_json.workspace = true
+
+[[test]]
+name = "cli_validation"
+path = "../../tests/cosmology/cli_validation.rs"
+
+[[test]]
+name = "engine_cli"
+path = "../../tests/integration/engine_cli.rs"
+
+[[test]]
+name = "universe_cli_integrated"
+path = "../../tests/universe/cli_integrated_chain.rs"
+
+[[test]]
+name = "structure_resolution"
+path = "../../tests/science/structure_resolution.rs"
+
+[[test]]
+name = "variance_model"
+path = "../../tests/science/variance_model.rs"

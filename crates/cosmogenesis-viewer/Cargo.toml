@@ -1,0 +1,23 @@
+[package]
+name = "cosmogenesis-viewer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Live CPU-rendered interactive universe environment (Stage C)"
+
+[dependencies]
+cosmogenesis-core = { path = "../cosmogenesis-core" }
+cosmogenesis-storage = { path = "../cosmogenesis-storage" }
+cosmogenesis-structure = { path = "../cosmogenesis-structure" }
+cosmogenesis-universe = { path = "../cosmogenesis-universe" }
+cosmogenesis-engine = { path = "../cosmogenesis-engine" }
+cosmogenesis-viz = { path = "../cosmogenesis-viz" }
+serde_json.workspace = true
+
+[[test]]
+name = "live_environment"
+path = "../../tests/viewer/live_environment.rs"
+
+[[test]]
+name = "ui_consistency"
+path = "../../tests/viewer/ui_consistency.rs"

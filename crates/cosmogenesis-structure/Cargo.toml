@@ -1,0 +1,33 @@
+[package]
+name = "cosmogenesis-structure"
+description = "Deterministic cosmological structure detection: Friends-of-Friends (FoF) halo finding, periodic unwrapping, virial-radius proxy, and gravitational binding evaluation for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+cosmogenesis-storage.workspace = true
+rand_chacha.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+cosmogenesis-gravity.workspace = true
+cosmogenesis-initial-conditions.workspace = true
+
+[[test]]
+name = "fof_halos"
+path = "../../tests/structure/fof_halos.rs"
+
+[[test]]
+name = "merger_trees"
+path = "../../tests/structure/merger_trees.rs"

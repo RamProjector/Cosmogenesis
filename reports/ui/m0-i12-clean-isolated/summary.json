@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 0,
+ "results": [
+  {
+   "interaction": "i12",
+   "pass": false,
+   "detail": "Playwright automation timeout: TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#btnFocus\")\n    - locator resolved to <button id=\"btnFocus\" class=\"toolbtn\" title=\"Center the selected object in the view (F)\">\u25ce Focus selected</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    57 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+   "check_started_unix_s": 1797948134.9688735,
+   "check_ended_unix_s": 1797948165.5383463,
+   "check_duration_s": 30.569
+  }
+ ]
+}

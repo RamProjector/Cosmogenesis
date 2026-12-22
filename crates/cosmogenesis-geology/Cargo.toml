@@ -1,0 +1,20 @@
+[package]
+name = "cosmogenesis-geology"
+description = "Parameterized 1D planetary interiors: layered differentiation, mass-radius/central-pressure estimates, Kelvin-Helmholtz thermal evolution with radiogenic heating, and differentiation-energy bounds for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+
+[dev-dependencies]
+
+[[test]]
+name = "interior_thermal"
+path = "../../tests/geology/interior_thermal.rs"

@@ -1,0 +1,54 @@
+{
+ "viewport": [
+  1920,
+  1080
+ ],
+ "results": [
+  {
+   "interaction": "i18_resize_projection_picking",
+   "pass": false,
+   "detail": "target fof_halo:7 initial (595.0,161.2)->{'category': 'fof_halo', 'id': 7}; repeated current-coordinate picks=[{'viewport': [960, 540], 'projected': [524.7722893649246, 65.58477304318384], 'selected': {'category': 'particle', 'id': 3323}, 'visible': True}, {'viewport': [1920, 1080], 'projected': [595.0138514103016, 161.16394740987158], 'selected': {'category': 'fof_halo', 'id': 7}, 'visible': True}, {'viewport': [960, 540], 'projected': [524.7722893649246, 65.58477304318384], 'selected': {'category': 'particle', 'id': 3323}, 'visible': True}, {'viewport': [1920, 1080], 'projected': [595.0138514103016, 161.16394740987158], 'selected': {'category': 'fof_halo', 'id': 7}, 'visible': True}]; dimension records=[{'w': 960, 'h': 293, 'dpr': 1, 'cssW': 960, 'cssH': 293.203125, 'eventW': 640, 'eventH': 360, 'gpuW': 960, 'gpuH': 293, 'drawW': 960, 'drawH': 293, 'viewport': [0, 0, 960, 293], 'backend': 'WebGL2', 'rendererW': 960, 'rendererH': 293}, {'w': 970, 'h': 720, 'dpr': 1, 'cssW': 1350, 'cssH': 1002, 'eventW': 640, 'eventH': 360, 'gpuW': 970, 'gpuH': 720, 'drawW': 970, 'drawH': 720, 'viewport': [0, 0, 970, 720], 'backend': 'WebGL2', 'rendererW': 970, 'rendererH': 720}, {'w': 960, 'h': 29",
+   "check_started_unix_s": 1797948014.9819732,
+   "check_ended_unix_s": 1797948022.162293,
+   "check_duration_s": 7.18
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948012027939539: net::ERR_ABORTED"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "viewport": [
+  1920,
+  1080
+ ],
+ "results": [
+  {
+   "interaction": "i18_resize_projection_picking",
+   "pass": true,
+   "detail": "INCONCLUSIVE: no visible placed record to project from the current camera (not evidence of failure)",
+   "check_started_unix_s": 1797947830.3460042,
+   "check_ended_unix_s": 1797947834.248497,
+   "check_duration_s": 3.902
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED"
+ ]
+}

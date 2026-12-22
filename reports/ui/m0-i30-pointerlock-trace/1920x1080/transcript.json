@@ -1,0 +1,33 @@
+{
+ "viewport": [
+  1920,
+  1080
+ ],
+ "results": [
+  {
+   "interaction": "i30_pointerlock_center_pick",
+   "pass": false,
+   "detail": "locked=True normal_center={'category': 'fof_halo', 'id': 0} pointerlock_result=None; renderer={'x': 265, 'y': 48, 'w': 1350, 'h': 1002, 'rw': 970, 'rh': 720}; pointer_trace=[{'type': 'pointerup', 'x': 940, 'y': 549, 'button': 0, 'pointerType': 'mouse', 'locked': False, 'target': 'view'}, {'type': 'pointermove', 'x': 1318, 'y': 408.7200012207031, 'button': -1, 'pointerType': 'mouse', 'locked': False, 'target': 'view'}, {'type': 'pointerdown', 'x': 1318, 'y': 408.7200012207031, 'button': 0, 'pointerType': 'mouse', 'locked': False, 'target': 'view'}, {'type': 'pointerup', 'x': 1318, 'y': 408.7200012207031, 'button': 0, 'pointerType': 'mouse', 'locked': False, 'target': 'view'}, {'type': 'pointerlockchange', 'x': None, 'y': None, 'button': None, 'pointerType': None, 'locked': True, 'target': None}, {'type': 'pointermove', 'x': 1318, 'y': 408.7200012207031, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 1318, 'y': 408.7200012207031, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 1318, 'y': 408.7200012207031, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}",
+   "check_started_unix_s": 1797948244.9423232,
+   "check_ended_unix_s": 1797948246.109375,
+   "check_duration_s": 1.167
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948241935597671: net::ERR_ABORTED"
+ ]
+}

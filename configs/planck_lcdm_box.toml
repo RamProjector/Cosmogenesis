@@ -1,0 +1,59 @@
+# COSMOGENESIS — Stage B PhysicallyMotivated Planck 2018 ΛCDM Box (Phase 4B)
+#
+# 16^3 = 4,096 collisionless matter particles in a 100 Mpc periodic comoving
+# cube, initialized at z = 50 via the Eisenstein & Hu (1998) baryonic+CDM
+# transfer function (normalized to sigma_8 = 0.811, n_s = 0.9649), general-FLRW
+# linear growth D(a) & f(a), and first-order 3D Zel'dovich approximation.
+# Evolved with hybrid P^3M gravity (64^3 TSC-deconvolved PM + linked-cell PP).
+#
+# Note: Eisenstein & Hu (1998) is an empirical fitting formula (not a Boltzmann
+# solver such as CAMB/CLASS) and massive neutrinos are approximated as massless
+# relativistic species; tagged `physically_motivated` / `empirical_fit`.
+
+schema_version = 1
+
+[universe]
+name = "planck_lcdm_16_100mpc"
+description = "Planck 2018 flat LCDM box (16^3, 100 Mpc) with Eisenstein-Hu 1998 + 3D Zel'dovich ICs and P3M gravity."
+initial_condition_class = "physically_motivated"
+
+[cosmology]
+h0_km_s_mpc = 67.4
+omega_m = 0.315
+omega_b = 0.0493
+omega_c = 0.2657
+omega_k = 0.0
+t_cmb_0_k = 2.72548
+n_eff = 3.046
+omega_lambda = 0.6849079066487018
+
+[timeline]
+initial_redshift = 50.0
+final_redshift = 0.0
+
+[domain]
+coordinate_frame = "comoving_periodic"
+box_size_mpc = 100.0
+velocity_convention = "canonical_comoving"
+
+[initial_conditions]
+kind = "gaussian_zeldovich_3d"
+n_side = 16
+seed = 202604
+stream = 0
+n_s = 0.9649
+sigma_8 = 0.811
+
+[integrator]
+timestep_mode = "fixed_dln_a"
+dln_a = 0.02
+softening = 0.05
+softening_unit = "grid_spacing"
+gravity_solver = "pppm"
+pm_grid = 64
+pm_gradient = "spectral"
+
+[output]
+diagnostics_every_steps = 1
+write_policy = "create_new"
+pretty_snapshots = false

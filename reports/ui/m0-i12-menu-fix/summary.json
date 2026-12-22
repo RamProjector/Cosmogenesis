@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 1,
+ "results": [
+  {
+   "interaction": "i12_focus_selected",
+   "pass": true,
+   "detail": "enabled=True moved=4.601e+24 m oriented=True",
+   "check_started_unix_s": 1797948182.8617253,
+   "check_ended_unix_s": 1797948184.156933,
+   "check_duration_s": 1.295
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+STATS: runs/structure_resolution/control_zero/z0.json
+  universe_name   : control_zero_amplitude_limit
+  ic_class        : PhysicallyMotivated
+  payload_sha256  : b8f7fd291e4d3fc71030d36e1b2b84622bf5cfbc27e21d7d6f6e341f62914480
+  step            : 197
+  scale_factor a  : 1.000000000000e0
+  redshift z      : 0.000000000000
+  cosmic_time     : 13.790686985 Gyr (4.352009836e17 s)
+  H(a)            : 67.400000 km s^-1 Mpc^-1 (E=1.000000e0, q=-0.527316, dom=dark_energy)
+  Omega(a)        : r=9.209335e-5 m=0.315000 k=0.000000 L=0.684908
+  frame / vel     : ComovingPeriodic / CanonicalComoving
+  box_size        : 100.000000 Mpc (3.085678e24 m)
+  particles       : 4096 (DM=0, B=0, C=4096, test=0)
+  total_mass_kg   : 7.896898635652e46
+  |P| (kg m s^-1) : 8.201846031195e31
+  K (J)           : 6.275021761332e45
+  rms_overdensity : 1.776357e-15 (NGP 8^3 grid)

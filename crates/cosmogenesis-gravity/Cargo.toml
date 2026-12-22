@@ -1,0 +1,34 @@
+[package]
+name = "cosmogenesis-gravity"
+description = "Deterministic gravitational N-body solvers, internal code-unit scaling, symplectic time integrators, and mechanical diagnostics for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+libm.workspace = true
+rustfft.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+cosmogenesis-initial-conditions.workspace = true
+cosmogenesis-storage.workspace = true
+
+[[test]]
+name = "isolated_nbody"
+path = "../../tests/gravity/isolated_nbody.rs"
+
+[[test]]
+name = "comoving_ewald"
+path = "../../tests/gravity/comoving_ewald.rs"
+
+[[test]]
+name = "scalable_gravity"
+path = "../../tests/gravity/scalable_gravity.rs"

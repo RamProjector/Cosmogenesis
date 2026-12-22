@@ -1,0 +1,23 @@
+# COSMOGENESIS — Implementation Roadmap
+
+| Priority | Work package | Dependency / acceptance gate | Current state |
+|---:|---|---|---|
+| 0 | Source-of-truth inventory, document reconciliation, reproducible execution | Capability matrix cites source/tests; lineage and Path A checked against compiled example; stale docs corrected | Inventory and primary drift corrections delivered; full workspace test/format/Clippy and exhaustive doc reconciliation remain open. |
+| 1 | Reference cosmology and IC precision | Pinned CLASS/CAMB version/config; table-level H(a), growth, transfer and P(k) residuals; deterministic modes; separate uncertainty policy | EH98-vs-CAMB 2.0.5 comparison extended through nested 16,385-point k grids; max sampled residual stabilizes at 3.8222% on 4,097/16,385 points (no continuous bound or acceptance threshold). Optional `ic-diagnostics --spectrum-samples` release build/runtime checks pass; default 32-row output remains compatible. Separate CAMB H(z), radial χ(z), and growth check at 8 redshifts: max H residual 2.92e-12; max radial-distance residual 6.55e-10 (z>0); max growth residual 0.08552% at k=0.01 Mpc^-1, with high-z scale spread preserved. CLASS v3.4.5 now cross-checks CAMB on nested k grids (max sampled CLASS/CAMB P(k) residual 0.13905% at 16,385) and eight-z H/χ/growth tables. Higher precision convergence beyond 80/280 stress settings, curved-distance conventions, broader z coverage and final acceptance decision remain pending. |
+| 2 | Collisionless evolution validation and performance | Direct/periodic force residual envelope; timestep/softening/box convergence; P(k), halo and cross-power correlation tests; CPU/RSS benchmark | Several analytic regressions pass; global error/performance envelope remains INCONCLUSIVE. |
+| 3 | Multiscale initial conditions | Design and validate long-mode preservation, mass conservation, boundary error, contamination, refined-target convergence | NOT IMPLEMENTED; research only. |
+| 4 | Hydrodynamics method decision | Compare SPH/FV/moving mesh/AMR/meshless; choose based on documented accuracy/CPU/RSS; standalone Sod/Sedov/KH/Gresho/Evrard tests pass | NOT IMPLEMENTED; method decision gate now specifies H0–H5 and source-audits absence of spatial hydro. Next freeze engine state/coordinate contracts plus target CPU/memory/resolution envelope; no method selected. |
+| 5 | Gas microphysics | Hydro accepted; thermal/chemical state definitions, cooling/heating tests, energy/metal budgets, approximation labels | NOT IMPLEMENTED. |
+| 6 | Star formation and feedback | Gas input contract, IMF/stellar return, feedback coupling, conservation, sensitivity tests | Existing components only; causal production path NOT IMPLEMENTED. |
+| 7 | Particle-hosted galaxy evolution | Keep EPS separate; verify sampled Path A, persistence, host provenance, cadence and held-out SAM comparisons | Offline post-snapshot Path A works; full milestone acceptance remains INCONCLUSIVE. |
+| 8 | Black holes/AGN | Separate seed/accretion/feedback hypothesis and test harness; no relativistic overclaim | NOT IMPLEMENTED as causal cosmological path. |
+| 9 | Star → disk → planet → geology | Explicit host-star and disk input/provenance, local-scale model validation, separate multiscale interface | Components exist; full chain INCONCLUSIVE. |
+| 10 | Observational forward model and research alternatives | Frozen data releases, selection/covariance, calibration/held-out split, error budget | NOT IMPLEMENTED as a complete inference suite. |
+
+## Next authorized milestone
+
+CLASS v3.4.5 is now installed from and runtime-checked against the pinned upstream checkout; nested finite-grid comparisons are archived. Next validate curved transverse distances and radiation/species conventions, broaden redshift/precision checks, then establish a defensible downstream-use tolerance; do not change baseline physics from these residuals alone. Preserve nested k-grid results and distinguish stable sampled maxima from continuous error bounds. Hydrodynamics remains research-only until target resource/coordinate contracts and method-selection gates are complete.
+
+## Resource gates
+
+Each milestone states problem size, expected asymptotic work, source-derived storage floor, scratch/memory estimate and CPU thread configuration. Measure peak RSS and wall time. For hydro, `docs/HYDRO_METHOD_SELECTION_AND_VALIDATION_GATE.md` now includes an explicitly hypothetical 80-byte/element FP64 state floor at 32³, 128³ and 256³; it excludes method-specific overhead and is not a peak-RSS forecast. For zoom/hydro work, do not claim a credible total estimate before representation selection; record equations/lower bounds, then measure.

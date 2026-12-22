@@ -1,0 +1,22 @@
+[package]
+name = "cosmogenesis-galaxies"
+description = "Deterministic semi-analytic galaxy evolution: halo gas accretion, cooling, Kennicutt-Schmidt star formation, supernova/AGN feedback, chemical enrichment, and galaxy mergers for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-stars.workspace = true
+
+[dev-dependencies]
+cosmogenesis-engine.workspace = true
+
+[[test]]
+name = "semi_analytic_galaxies"
+path = "../../tests/galaxies/semi_analytic_galaxies.rs"

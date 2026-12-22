@@ -1,0 +1,28 @@
+[package]
+name = "cosmogenesis-cosmology"
+description = "Homogeneous FLRW background cosmology, Friedmann expansion, scale factor, redshift, cosmic time, and comoving distance calculations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-matter.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[[test]]
+name = "flrw_benchmarks"
+path = "../../tests/cosmology/flrw_benchmarks.rs"
+
+[[test]]
+name = "thermal_history"
+path = "../../tests/cosmology/thermal_history.rs"

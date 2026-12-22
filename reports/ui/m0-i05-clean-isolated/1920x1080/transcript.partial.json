@@ -1,0 +1,40 @@
+{
+ "viewport": [
+  1920,
+  1080
+ ],
+ "results": [
+  {
+   "interaction": "i05_space_toggle",
+   "pass": true,
+   "detail": "True->False",
+   "check_started_unix_s": 1797948126.1383796,
+   "check_ended_unix_s": 1797948127.298513,
+   "check_duration_s": 1.16
+  },
+  {
+   "interaction": "i05_shift_space_step",
+   "pass": true,
+   "detail": "step->202",
+   "check_started_unix_s": 1797948126.1383796,
+   "check_ended_unix_s": 1797948127.298513,
+   "check_duration_s": 1.16
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=2&generation=1797948123158504777: net::ERR_ABORTED"
+ ]
+}

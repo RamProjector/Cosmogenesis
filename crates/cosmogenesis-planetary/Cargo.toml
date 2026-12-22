@@ -1,0 +1,22 @@
+[package]
+name = "cosmogenesis-planetary"
+description = "Deterministic planetary formation: MMSN-class protoplanetary disks with snow lines, Kokubo-Ida isolation-mass core accretion, Hill-stability checks, equilibrium/greenhouse temperatures, and simplified atmospheric escape for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-stars.workspace = true
+
+[dev-dependencies]
+cosmogenesis-engine.workspace = true
+
+[[test]]
+name = "planetary_system"
+path = "../../tests/planetary/planetary_system.rs"

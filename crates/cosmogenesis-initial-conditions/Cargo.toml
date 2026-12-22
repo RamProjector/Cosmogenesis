@@ -1,0 +1,23 @@
+[package]
+name = "cosmogenesis-initial-conditions"
+description = "Deterministic RNG and reproducible initial-condition generators (Stage A demonstration lattice, 1D Zel'dovich pancake, and explicit particle lists) for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+cosmogenesis-storage.workspace = true
+rand_chacha.workspace = true
+rustfft.workspace = true
+thiserror.workspace = true
+
+[[test]]
+name = "initial_conditions"
+path = "../../tests/reproducibility/initial_conditions.rs"

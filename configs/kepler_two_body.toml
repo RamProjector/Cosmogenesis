@@ -1,0 +1,67 @@
+# COSMOGENESIS — Milestone 1 Verification Scenario: Isolated Two-Body Kepler Orbit
+#
+# Equal-mass binary (m1 = m2 = 0.5 M_sun, total M = 1 M_sun) initialized at
+# perihelion of an eccentric (e = 0.5, relative semi-major axis a = 1 au) orbit.
+#   - Relative perihelion separation: r_p = a (1 - e) = 0.5 au
+#   - Relative perihelion speed: v_p = sqrt(3 * GM_sun / au) = 51.588599536782062 km/s
+#   - Exact Keplerian period: T = 2 * pi * sqrt(au^3 / GM_sun) ≈ 31,558,196.02 s (1.000019 yr)
+#
+# Because this is a collision-free analytic benchmark, `allow_zero_softening = true`
+# permits `softening = 0.0` (exact unsoftened Newtonian 1/r potential).
+# Note: `[cosmology]` is fixed at `a = 1.0` and does not enter isolated Newtonian dynamics.
+
+schema_version = 1
+
+[universe]
+name = "kepler_two_body_e05"
+initial_condition_class = "analytic_benchmark"
+description = "Equal-mass isolated Newtonian Kepler binary (M = 1 M_sun, a = 1 au, e = 0.5, eps = 0). Milestone 1 verification scenario."
+
+[cosmology]
+h0_km_s_mpc = 67.4
+omega_m = 0.315
+omega_k = 0.0
+t_cmb_0_k = 2.72548
+n_eff = 3.046
+omega_lambda = 0.6849079066487018
+
+[timeline]
+initial_scale_factor = 1.0
+final_scale_factor = 1.0
+
+[domain]
+coordinate_frame = "isolated_cartesian"
+velocity_convention = "proper"
+
+[initial_conditions]
+kind = "explicit_particles"
+mass_unit = "solar_mass"
+length_unit = "au"
+velocity_unit = "km_s"
+
+[[initial_conditions.particles]]
+id = 0
+mass = 0.5
+position = [-0.25, 0.0, 0.0]
+velocity = [0.0, -25.794299768391031, 0.0]
+kind = "combined_matter"
+
+[[initial_conditions.particles]]
+id = 1
+mass = 0.5
+position = [0.25, 0.0, 0.0]
+velocity = [0.0, 25.794299768391031, 0.0]
+kind = "combined_matter"
+
+[integrator]
+timestep_mode = "fixed_dt"
+dt = 31558.196020
+time_unit = "s"
+softening = 0.0
+softening_unit = "au"
+allow_zero_softening = true
+
+[output]
+diagnostics_every_steps = 10
+pretty_snapshots = true
+write_policy = "create_new"

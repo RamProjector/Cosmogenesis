@@ -1,0 +1,6 @@
+# Reference toolchain pinned to the tested MSRV (matches Debian 13 rustc 1.85.1).
+# Note: environments without `rustup` ignore this file; any Rust >= 1.85.1
+# supporting edition 2024 satisfies `rust-version` in Cargo.toml.
+[toolchain]
+channel = "1.85.1"
+components = ["rustfmt", "clippy"]

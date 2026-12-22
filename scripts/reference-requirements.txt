@@ -1,0 +1,3 @@
+# Optional scientific reference tools; never a COSMOGENESIS runtime dependency.
+camb==2.0.5
+scipy==1.17.1  # optional independent quadrature cross-check helper

@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 1,
+ "results": [
+  {
+   "interaction": "i30_pointerlock_center_pick",
+   "pass": true,
+   "detail": "locked=True normal_center={'category': 'fof_halo', 'id': 0} pointerlock_result={'category': 'fof_halo', 'id': 0}; camera_yaw_pitch=(6.069692684508694, -0.2614545516887972)->(6.069692684508694, -0.2614545516887972); renderer={'x': 265, 'y': 48, 'w': 1350, 'h': 1002, 'rw': 970, 'rh': 720}; pointer_trace=[{'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x': 0, 'y': 0, 'movementX': 0, 'movementY': 0, 'button': -1, 'pointerType': 'mouse', 'locked': True, 'target': 'view'}, {'type': 'pointermove', 'x",
+   "check_started_unix_s": 1797948289.8429186,
+   "check_ended_unix_s": 1797948291.2932653,
+   "check_duration_s": 1.45
+  }
+ ]
+}

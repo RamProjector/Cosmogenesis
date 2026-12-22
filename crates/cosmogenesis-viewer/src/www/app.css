@@ -1,0 +1,278 @@
+* { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 13px/1.45 "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  /* Explicit grid areas (Part IV §4A): every region keeps its row even when
+     sibling regions are hidden (e.g. the error banner), so the footer can
+     never slide into the content row and the viewport always fills the
+     available preview height. */
+  #app { display: grid; grid-template-columns: var(--left-pane, 260px) 5px minmax(0, 1fr) 5px var(--right-pane, 300px);
+    grid-template-rows: 48px auto minmax(0, 1fr) 30px;
+    grid-template-areas:
+      "hdr hdr hdr hdr hdr"
+      "err err err err err"
+      "side splitL view splitR insp"
+      "foot foot foot foot foot";
+    height: 100%; }
+  header { grid-area: hdr; display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, #0e1428, #0a0f1e); border-bottom: 1px solid var(--line);
+    padding: 0 12px; overflow-x: auto; }
+  header .brand { font-weight: 600; letter-spacing: .14em; font-size: 12px; color: var(--accent);
+    white-space: nowrap; }
+  header .brand small { color: var(--dim); letter-spacing: .03em; margin-left: 8px; }
+  header #universe { font-size: 12px; letter-spacing: .04em; color: var(--text); opacity: .85;
+    max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toolbtn { background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+  .toolbtn:hover { border-color: var(--accent); }
+  .toolbtn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .toolbtn[aria-pressed="true"] { background:#1b2c52; border-color:var(--accent); color:#fff; }
+  .toolbtn.active { background: #1b2c52; border-color: var(--accent); color: #fff; }
+  .toolbtn:disabled { opacity: .45; cursor: not-allowed; }
+  .sep { width: 1px; height: 22px; background: var(--line); flex: none; }
+  .ctlgroup { display: flex; align-items: center; gap: 6px; }
+  .ctlgroup > label { color: var(--dim); font-size: 11px; white-space: nowrap; }
+  #speed { width: 110px; accent-color: var(--accent); }
+  #speedVal { min-width: 76px; }
+  input[type=number] { width: 72px; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+  #errBar { grid-area: err; display: none; background: #2a1215; color: var(--bad);
+    border-bottom: 1px solid var(--bad); padding: 6px 14px; font-size: 12px;
+    align-items: center; gap: 12px; }
+  #errBar.visible { display: flex; }
+  #errBar button { background: none; border: 1px solid var(--bad); color: var(--bad);
+    border-radius: 5px; padding: 2px 8px; cursor: pointer; font-size: 11px; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto;
+    min-width: 0; }
+  #browser { grid-area: side; }
+  #viewportWrap { grid-area: view; }
+  #inspector { grid-area: insp; border-right: none; border-left: 1px solid var(--line); }
+  .pane-splitter { grid-area: auto; position: relative; z-index: 5; cursor: col-resize; touch-action: none; background: transparent; }
+  #splitLeft { grid-area: splitL; }
+  #splitRight { grid-area: splitR; }
+  .pane-splitter::after { content: ""; position: absolute; inset: 0 1px; background: var(--line); transition: background .15s; }
+  .pane-splitter:hover::after, .pane-splitter:focus-visible::after, .pane-splitter.dragging::after { background: var(--accent); }
+  .pane-splitter:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .icon { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+  .toolbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .workspace-tabs { display: flex; align-items: stretch; gap: 2px; height: 100%; margin-left: 8px; }
+  .workspace-tab { position: relative; border: 0; border-radius: 0; background: transparent; color: var(--dim); padding: 0 12px; }
+  .workspace-tab[aria-selected="true"] { color: var(--text); background: rgba(126,168,255,.10); }
+  .workspace-tab[aria-selected="true"]::after { content: ""; position: absolute; bottom: 0; left: 10px; right: 10px; height: 2px; background: var(--accent); border-radius: 2px 2px 0 0; }
+  .dock-tabs { display: flex; gap: 4px; align-items: center; padding: 6px 8px; background: var(--panel2); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  .dock-tab { border: 0; background: transparent; color: var(--dim); border-radius: 7px; padding: 6px 9px; cursor: pointer; }
+  .dock-tab[aria-selected="true"] { color: var(--text); background: #1b2c52; }
+  .dock-tabs .dock-spacer { flex: 1; }
+  .icon-button { width: 32px; height: 32px; padding: 6px; border: 0; color: var(--dim); background: transparent; border-radius: 8px; cursor: pointer; }
+  .icon-button:hover, .icon-button[aria-pressed="true"] { background: var(--panel); color: var(--text); }
+  .icon-button:focus-visible, .dock-tab:focus-visible, .workspace-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sect { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .sect h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sect h3 button { background: none; border: none; color: var(--dim); cursor: pointer; font-size: 11px; }
+  .cat { margin: 6px 0; }
+  .cat > .cathead { display: flex; justify-content: space-between; gap: 8px; cursor: pointer;
+    padding: 4px 6px; border-radius: 5px; }
+  .cat > .cathead:hover { background: var(--panel2); }
+  .tag { font-size: 10px; padding: 1px 7px; border-radius: 9px; background: var(--panel2);
+    color: var(--dim); flex: none; }
+  .tag.placed { color: var(--good); }
+  .tag.unplaced { color: var(--warn); }
+  .items { display: none; margin: 2px 0 6px; }
+  .cat.open .items { display: block; }
+  .item { padding: 3px 10px; cursor: pointer; border-radius: 4px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+  .item:hover { background: var(--panel2); }
+  .item.sel { background: #1b2c52; }
+  .item .dimv { color: var(--dim); font-size: 11px; }
+  #viewportWrap { position: relative; background: #030509; overflow: hidden; min-width: 0; }
+  #view, #viewGpu { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #view { z-index: 0; cursor: crosshair; touch-action: none; }
+  #viewGpu { z-index: 1; pointer-events: none; }
+  body.pointer-locked #view { cursor: none; }
+  #hint { position: absolute; z-index: 2; left: 10px; bottom: 8px; color: var(--dim); font-size: 11px;
+    background: rgba(8,12,22,.72); padding: 5px 9px; border-radius: 6px; pointer-events: none;
+    max-width: calc(100% - 20px); }
+  #cross { position: absolute; z-index: 2; left: 50%; top: 50%; width: 14px; height: 14px;
+    transform: translate(-50%,-50%); pointer-events: none; opacity: .5; }
+  #viewStatus { position: absolute; z-index: 2; top: 8px; left: 10px; font-size: 11px; color: var(--dim);
+    background: rgba(8,12,22,.72); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
+  footer { grid-area: foot; display: flex; align-items: center; gap: 16px;
+    background: #0a0f1e; border-top: 1px solid var(--line); padding: 0 14px; font-size: 11px;
+    color: var(--dim); overflow-x: auto; white-space: nowrap; }
+  footer b { color: var(--text); font-weight: 500; }
+  footer .live { color: var(--good); }
+  footer .paused { color: var(--warn); }
+  footer .bad { color: var(--bad); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; }
+  .kv .k { color: var(--dim); }
+  .kv .v { overflow-wrap: anywhere; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", monospace; font-size: 11px; }
+  .prov-DirectlyCalculated { color: var(--good); }
+  .prov-ModelDerived { color: var(--accent); }
+  .prov-StatisticallySynthesized { color: var(--warn); }
+  .prov-Estimated, .prov-Unavailable { color: var(--dim); }
+  .ev { font-size: 11px; color: var(--dim); padding-left: 6px; }
+  .propk { color: var(--dim); }
+  h4 { margin: 8px 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--dim); }
+  .pill { display: inline-block; font-size: 10px; padding: 1px 8px; border-radius: 9px;
+    border: 1px solid var(--line); margin: 1px 2px 1px 0; }
+  .empty { color: var(--dim); font-size: 12px; padding: 8px 2px; }
+  #panelToggles { display: flex; gap: 6px; }
+  #help { position: fixed; right: 12px; top: 56px; width: 300px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; z-index: 30;
+    display: none; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
+  #help.visible { display: block; }
+  #help h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); }
+  #help table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  #help td { padding: 2px 4px; }
+  #help td:first-child { color: var(--accent); white-space: nowrap; }
+  dialog#settingsDialog { width: min(560px, calc(100vw - 32px)); max-height: min(82vh, 720px); padding: 0;
+    color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+  dialog#settingsDialog::backdrop { background: rgba(1,4,12,.68); backdrop-filter: blur(3px); }
+  .settings-head, .settings-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; }
+  .settings-head { border-bottom:1px solid var(--line); }
+  .settings-head h2 { margin:0; font-size:18px; letter-spacing:0; }
+  .settings-body { max-height:60vh; overflow:auto; padding:8px 20px 18px; }
+  .settings-group { padding:12px 0; border-bottom:1px solid var(--line); }
+  .settings-group h3 { margin:0 0 10px; color:var(--dim); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .setting-row { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; }
+  .setting-row label { cursor:pointer; }
+  .setting-row small { display:block; color:var(--dim); font-size:11px; }
+  .settings-foot { justify-content:flex-end; border-top:1px solid var(--line); }
+  .command-item { display:flex; width:100%; padding:10px 12px; border:0; border-radius:8px; background:transparent; color:var(--text); text-align:left; cursor:pointer; }
+  .command-item[aria-selected="true"], .command-item:hover { background:var(--panel2); }
+  .command-item:focus-visible { outline:2px solid var(--accent); }
+  body.ui-compact .sect { padding:7px 10px; }
+  body.ui-compact .dock-tab { padding:4px 8px; }
+  body.ui-compact .item { padding-top:1px; padding-bottom:1px; }
+  body.hide-browser { --left-pane: 0px; }
+  body.hide-browser #browser, body.hide-browser #splitLeft { display:none; }
+  body.hide-inspector { --right-pane: 0px; }
+  body.hide-inspector #inspector, body.hide-inspector #splitRight { display:none; }
+
+  /* Responsive layouts (Stage D §11; Part IV §4B). */
+  #moreCtl { display:none; position:absolute; top:48px; right:8px; z-index:25; flex-direction:column; align-items:stretch; gap:8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; box-shadow:0 8px 28px rgba(0,0,0,.5); }
+  body.show-more #moreCtl { display:flex; }
+  #btnMore { display:inline-flex; }
+  .toolbtn.icon-only { width:34px; min-width:34px; height:34px; padding:6px; }
+  .toolbtn.icon-only .icon { width:18px; height:18px; margin:0; }
+  @media (max-width: 1279px) {
+    #app { --left-pane: 220px; --right-pane: 240px; }
+    header .brand small { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .pane-splitter { display: none; }
+    #app {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 44px auto minmax(42vh, 1fr) minmax(0, 32vh) 30px;
+      grid-template-areas:
+        "hdr  hdr"
+        "err  err"
+        "view view"
+        "side insp"
+        "foot foot";
+    }
+    #panelToggles { display: flex; }
+    body.hide-browser #app {
+      grid-template-areas:
+        "hdr  hdr"
+        "err  err"
+        "view view"
+        "insp insp"
+        "foot foot";
+    }
+    body.hide-inspector #app {
+      grid-template-areas:
+        "hdr  hdr"
+        "err  err"
+        "view view"
+        "side side"
+        "foot foot";
+    }
+    body.hide-browser.hide-inspector #app {
+      grid-template-rows: 44px auto minmax(50vh, 1fr) 30px;
+      grid-template-areas:
+        "hdr  hdr"
+        "err  err"
+        "view view"
+        "foot foot";
+    }
+    body.hide-browser #browser, body.hide-inspector #inspector { display: none; }
+  }
+  @media (max-width: 899px) {
+    /* Secondary controls collapse into a drawer; Play/Pause, Step, and the
+       navigation buttons stay visible in the header row. */
+    #btnMore { display: inline-block; }
+    #moreCtl {
+      display: none; position: absolute; top: 44px; right: 8px; z-index: 25;
+      flex-direction: column; align-items: stretch; gap: 8px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; box-shadow: 0 8px 28px rgba(0,0,0,.5);
+    }
+    body.show-more #moreCtl { display: flex; }
+  }
+  @media (max-width: 639px) {
+    #app {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 44px auto minmax(38vh, 1fr) minmax(0, 26vh) 30px;
+      grid-template-areas:
+        "hdr"
+        "err"
+        "view"
+        "side"
+        "foot";
+    }
+    #browser { border-right: none; border-top: 1px solid var(--line); max-height: 26vh; }
+    #inspector { display: none; border-left: none; border-top: 1px solid var(--line); }
+    body.show-inspector #app {
+      grid-template-areas:
+        "hdr"
+        "err"
+        "view"
+        "insp"
+        "foot";
+    }
+    body.show-inspector #browser { display: none; }
+    body.show-inspector #inspector { display: block; max-height: 26vh; }
+    header { gap: 6px; }
+    header .brand { display: none; }
+  }
+  /* Compact Arena iframe presentation (?embed=1, Part IV §4B): the universe
+     viewport is dominant; browser/inspector become collapsible overlays; the
+     normal desktop layout is untouched when the parameter is absent. */
+  body.embed { font-size: 12px; }
+  body.embed #app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 36px auto minmax(0, 1fr) 26px;
+    grid-template-areas:
+      "hdr"
+      "err"
+      "view"
+      "foot";
+  }
+  body.embed header { padding: 0 8px; gap: 6px; overflow-x: auto; }
+  body.embed header .brand small, body.embed #help { display: none; }
+  body.embed #panelToggles { display: flex; }
+  body.embed .pane-splitter { display:none; }
+  body.embed #browser, body.embed #inspector {
+    position: fixed; top: 36px; bottom: 26px; width: min(82vw, 300px);
+    z-index: 20; display: block; box-shadow: 0 8px 28px rgba(0,0,0,.5);
+  }
+  body.embed #browser { left: 0; border-right: 1px solid var(--line); }
+  body.embed #inspector { right: 0; border-left: 1px solid var(--line); }
+  body.embed.hide-browser #browser, body.embed.hide-inspector #inspector { display: none; }
+  body.embed #hint { display: none; }
+  @media (min-width: 1024px) {
+    body.hide-browser:not(.hide-inspector) #app { grid-template-columns:0 0 minmax(0,1fr) 5px var(--right-pane,300px); }
+    body.hide-inspector:not(.hide-browser) #app { grid-template-columns:var(--left-pane,260px) 5px minmax(0,1fr) 0 0; }
+    body.hide-browser.hide-inspector #app { grid-template-columns:0 0 minmax(0,1fr) 0 0; }
+  }
+  @media (max-width: 639px) {
+    body.hide-browser:not(.hide-inspector) #app { grid-template-rows:44px auto minmax(38vh,1fr) minmax(0,26vh) 30px; grid-template-areas:"hdr" "err" "view" "insp" "foot"; }
+    body.hide-browser:not(.hide-inspector) #inspector { display:block; }
+    body.hide-browser.hide-inspector #app { grid-template-rows:44px auto minmax(50vh,1fr) 30px; grid-template-areas:"hdr" "err" "view" "foot"; }
+  }

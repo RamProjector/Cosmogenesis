@@ -1,0 +1,22 @@
+{
+ "total": 2,
+ "passed": 2,
+ "results": [
+  {
+   "interaction": "i19_controlled_error_autopause_report",
+   "pass": true,
+   "detail": "playing=False error={\"at_step\": 202, \"at_tick\": 176, \"kind\": \"simulation\", \"message\": \"target redshift z=-0.4 not reached within 1 engine steps (stopped at z=-0.019801326693244636) visible=True",
+   "check_started_unix_s": 1797948192.7580385,
+   "check_ended_unix_s": 1797948195.273678,
+   "check_duration_s": 2.516
+  },
+  {
+   "interaction": "i19b_clear_error",
+   "pass": true,
+   "detail": "error cleared via UI",
+   "check_started_unix_s": 1797948192.7580385,
+   "check_ended_unix_s": 1797948195.273678,
+   "check_duration_s": 2.516
+  }
+ ]
+}

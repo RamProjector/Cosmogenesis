@@ -1,0 +1,31 @@
+{
+ "viewport": [
+  1920,
+  1080
+ ],
+ "results": [
+  {
+   "interaction": "i18_resize_projection_picking",
+   "pass": false,
+   "detail": "INCONCLUSIVE/FAIL: no same identity visible at both sizes; initial_dims={'w': 1001, 'h': 720, 'dpr': 1, 'cssW': 1350, 'cssH': 971, 'eventW': 640, 'eventH': 360, 'gpuW': 1001, 'gpuH': 720, 'drawW': 1001, 'drawH': 720, 'viewport': [0, 0, 1001, 720], 'backend': 'WebGL2', 'rendererW': 1001, 'rendererH': 720}; small_dims={'w': 960, 'h': 245, 'dpr': 1, 'cssW': 960, 'cssH': 245.421875, 'eventW': 640, 'eventH': 360, 'gpuW': 960, 'gpuH': 245, 'drawW': 960, 'drawH': 245, 'viewport': [0, 0, 960, 245], 'backend': 'WebGL2', 'rendererW': 960, 'rendererH': 245}",
+   "check_started_unix_s": 1797947866.3818285,
+   "check_ended_unix_s": 1797947870.208236,
+   "check_duration_s": 3.826
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED",
+  "GET http://127.0.0.1:8812/api/scene?after=7&generation=1797940084536277034: net::ERR_ABORTED"
+ ]
+}

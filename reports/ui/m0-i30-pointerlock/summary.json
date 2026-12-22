@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 0,
+ "results": [
+  {
+   "interaction": "i30_pointerlock_center_pick",
+   "pass": false,
+   "detail": "locked=True normal_center={'category': 'fof_halo', 'id': 0} pointerlock_result=None; renderer={'x': 265, 'y': 48, 'w': 1350, 'h': 1002, 'rw': 970, 'rh': 720}",
+   "check_started_unix_s": 1797948231.9916425,
+   "check_ended_unix_s": 1797948233.1515753,
+   "check_duration_s": 1.16
+  }
+ ]
+}

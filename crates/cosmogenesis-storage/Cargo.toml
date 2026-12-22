@@ -1,0 +1,24 @@
+[package]
+name = "cosmogenesis-storage"
+description = "Versioned configuration loading, SHA-256 integrity hashing, snapshot envelopes, and atomic crash-safe file I/O for COSMOGENESIS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[[test]]
+name = "snapshot_storage"
+path = "../../tests/reproducibility/snapshot_storage.rs"

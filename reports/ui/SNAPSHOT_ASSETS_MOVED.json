@@ -1,0 +1,236 @@
+{
+  "purpose": "Bulky UI screenshot and upload assets moved under target per user request; content retained.",
+  "moved": [
+    {
+      "from": "reports/ui/m0-2026-12-22/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-2026-12-22/1920x1080/01_initial.png",
+      "bytes": 729423
+    },
+    {
+      "from": "reports/ui/m0-2026-12-22-pickfix/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-2026-12-22-pickfix/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-2026-12-22-pickfix/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-2026-12-22-pickfix/1920x1080/10_selected.png",
+      "bytes": 61880
+    },
+    {
+      "from": "reports/ui/m0-2026-12-22-pickfix/1920x1080/13_approach.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-2026-12-22-pickfix/1920x1080/13_approach.png",
+      "bytes": 83689
+    },
+    {
+      "from": "reports/ui/m0-i19-clean-isolated/1920x1080/19_error.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-i19-clean-isolated/1920x1080/19_error.png",
+      "bytes": 709096
+    },
+    {
+      "from": "reports/ui/m0-i25-clean-isolated/1920x1080/25_pan.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-i25-clean-isolated/1920x1080/25_pan.png",
+      "bytes": 61495
+    },
+    {
+      "from": "reports/ui/m0-pick-browser-canvas/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-browser-canvas/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-pick-coordinate-diagnostic/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-coordinate-diagnostic/1920x1080/01_initial.png",
+      "bytes": 729503
+    },
+    {
+      "from": "reports/ui/m0-pick-coordinate-diagnostic-2/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-coordinate-diagnostic-2/1920x1080/01_initial.png",
+      "bytes": 729423
+    },
+    {
+      "from": "reports/ui/m0-pick-coordinate-diagnostic-2/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-coordinate-diagnostic-2/1920x1080/10_selected.png",
+      "bytes": 61833
+    },
+    {
+      "from": "reports/ui/m0-pick-diagnostic/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-diagnostic/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-pick-diagnostic/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-diagnostic/1920x1080/10_selected.png",
+      "bytes": 61880
+    },
+    {
+      "from": "reports/ui/m0-pick-fixed-focused/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-fixed-focused/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-pick-fixed-focused/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-fixed-focused/1920x1080/10_selected.png",
+      "bytes": 736617
+    },
+    {
+      "from": "reports/ui/m0-pick-presented-frame/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-presented-frame/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-pick-presented-frame/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-presented-frame/1920x1080/10_selected.png",
+      "bytes": 712186
+    },
+    {
+      "from": "reports/ui/m0-pick-reset-test/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-reset-test/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-pick-webgl-readback/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-pick-webgl-readback/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/01_initial.png",
+      "bytes": 729503
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/10_selected.png",
+      "bytes": 736617
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/13_approach.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/13_approach.png",
+      "bytes": 824077
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/16_domain_off.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/16_domain_off.png",
+      "bytes": 804886
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/18_resize_projection_picking.png",
+      "bytes": 142146
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/19_error.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/19_error.png",
+      "bytes": 160151
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/23_touch_rotate.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/23_touch_rotate.png",
+      "bytes": 98473
+    },
+    {
+      "from": "reports/ui/m0-picking-fix-six-viewport/1920x1080/24_touch_pinch.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-picking-fix-six-viewport/1920x1080/24_touch_pinch.png",
+      "bytes": 98473
+    },
+    {
+      "from": "reports/ui/m0-resize-clean-dpr1/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-resize-clean-dpr1/1920x1080/18_resize_projection_picking.png",
+      "bytes": 754084
+    },
+    {
+      "from": "reports/ui/m0-resize-dpr1.5/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-resize-dpr1.5/1920x1080/18_resize_projection_picking.png",
+      "bytes": 1399376
+    },
+    {
+      "from": "reports/ui/m0-resize-dpr2/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-resize-dpr2/1920x1080/18_resize_projection_picking.png",
+      "bytes": 2505126
+    },
+    {
+      "from": "reports/ui/m0-resize-pick-revalidation/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-resize-pick-revalidation/1920x1080/18_resize_projection_picking.png",
+      "bytes": 752341
+    },
+    {
+      "from": "reports/ui/m0-resize-realpick-fixture/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-resize-realpick-fixture/1920x1080/18_resize_projection_picking.png",
+      "bytes": 767882
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/01_initial.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/01_initial.png",
+      "bytes": 729484
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/10_selected.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/10_selected.png",
+      "bytes": 736617
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/13_approach.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/13_approach.png",
+      "bytes": 199083
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/16_domain_off.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/16_domain_off.png",
+      "bytes": 191075
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/18_resize_projection_picking.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/18_resize_projection_picking.png",
+      "bytes": 221417
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/19_error.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/19_error.png",
+      "bytes": 146337
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/23_touch_rotate.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/23_touch_rotate.png",
+      "bytes": 101804
+    },
+    {
+      "from": "reports/ui/m0-six-viewport-final-attempt/1920x1080/24_touch_pinch.png",
+      "to": "target/m0-ui-screenshots/reports/ui/m0-six-viewport-final-attempt/1920x1080/24_touch_pinch.png",
+      "bytes": 101748
+    },
+    {
+      "from": "/home/user/uploads",
+      "to": "target/m0-input-uploads",
+      "bytes": 1620821,
+      "kind": "directory"
+    },
+    {
+      "from": "package archive previously outside target",
+      "to": "target/m0-packages/root/cosmogenesis-arena-m0.zip",
+      "bytes": 9026595,
+      "kind": "package archive"
+    },
+    {
+      "from": "package archive previously outside target",
+      "to": "target/m0-packages/root/cosmogenesis-arena-resume.zip",
+      "bytes": 1801992,
+      "kind": "package archive"
+    },
+    {
+      "from": "package archive previously outside target",
+      "to": "target/m0-packages/root/cosmogenesis-source-m0.tar.gz",
+      "bytes": 8832105,
+      "kind": "package archive"
+    },
+    {
+      "from": "package archive previously outside target",
+      "to": "target/m0-packages/dist/cosmogenesis-arena.zip",
+      "bytes": 1931989,
+      "kind": "package archive"
+    },
+    {
+      "from": "package archive previously outside target",
+      "to": "target/m0-packages/dist/cosmogenesis-source.tar.gz",
+      "bytes": 1720321,
+      "kind": "package archive"
+    }
+  ]
+}

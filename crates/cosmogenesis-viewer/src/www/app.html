@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSMOGENESIS — Universe Environment</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">COSMOGENESIS<small id="rendererLabel">universe environment · interactive rendering</small></div>
+    <div id="universe" title="Active universe (simulation name)"></div>
+    <div class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Workspaces">
+      <button class="toolbtn workspace-tab" role="tab" id="workspaceExplore" aria-controls="viewportWrap" aria-selected="true" data-workspace="explore">Explore</button>
+      <button class="toolbtn workspace-tab" role="tab" id="workspaceSimulate" aria-controls="viewportWrap" aria-selected="false" data-workspace="simulate" tabindex="-1">Simulate</button>
+      <button class="toolbtn workspace-tab" role="tab" id="workspaceAnalyze" aria-controls="viewportWrap" aria-selected="false" data-workspace="analyze" tabindex="-1">Analyze</button>
+    </div>
+    <div id="panelToggles">
+      <button class="toolbtn icon-only" id="btnBrowser" aria-label="Toggle Explorer panel" title="Explorer panel"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#explorer" xlink:href="/icons.svg#explorer"/></svg></button>
+      <button class="toolbtn icon-only" id="btnInspector" aria-label="Toggle Inspector panel" title="Inspector panel"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#inspector" xlink:href="/icons.svg#inspector"/></svg></button>
+    </div>
+    <div class="sep"></div>
+    <button class="toolbtn" id="btnReset" title="Reset camera to the starting view (R)" aria-label="Reset camera to starting view"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#camera-reset" xlink:href="/icons.svg#camera-reset"/></svg>Reset</button>
+    <button class="toolbtn" id="btnApproach" title="Hold to move toward the selected object (G)" aria-label="Hold to approach selected object"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#approach" xlink:href="/icons.svg#approach"/></svg>Approach</button>
+    <button class="toolbtn icon-only" id="btnZoomIn" title="Move camera forward (zoom in)" aria-label="Move camera forward; zoom in"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#zoom-in" xlink:href="/icons.svg#zoom-in"/></svg></button>
+    <button class="toolbtn icon-only" id="btnZoomOut" title="Move camera backward (zoom out)" aria-label="Move camera backward; zoom out"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#zoom-out" xlink:href="/icons.svg#zoom-out"/></svg></button>
+    <button class="toolbtn active" id="btnDomain" title="Show or hide the simulation boundary (T)" aria-label="Toggle simulation boundary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#domain" xlink:href="/icons.svg#domain"/></svg>Domain</button>
+    <div class="sep"></div>
+    <button class="toolbtn" id="btnPlay" title="Play or pause the simulation (Space)" aria-label="Play simulation"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#play" xlink:href="/icons.svg#play"/></svg>Play</button>
+    <button class="toolbtn" id="btnStep" title="Advance the simulation by one step (Shift+Space)" aria-label="Advance one simulation step"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#step" xlink:href="/icons.svg#step"/></svg>Step</button>
+    <button class="toolbtn icon-only" id="btnHelp" title="Controls and shortcuts" aria-label="Show controls and shortcuts"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#help" xlink:href="/icons.svg#help"/></svg></button>
+    <button class="toolbtn icon-only" id="btnCommand" aria-label="Search commands" title="Search commands (Ctrl+Shift+P)">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#search" xlink:href="/icons.svg#search"/></svg>
+    </button>
+    <button class="toolbtn icon-only" id="btnSettings" aria-label="Open settings" title="Settings">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#settings" xlink:href="/icons.svg#settings"/></svg>
+    </button>
+    <button class="toolbtn icon-only" id="btnMore" title="More camera and simulation controls" aria-label="More camera and simulation controls"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#more" xlink:href="/icons.svg#more"/></svg></button>
+    <div id="moreCtl">
+      <div class="ctlgroup"><button class="toolbtn" id="btnReturn" title="Return to previous camera view (B)">↩ Previous view</button>
+        <button class="toolbtn" id="btnFocus" title="Center the selected object in the view (F)">◎ Focus selected</button></div>
+      <div class="ctlgroup"><label>Camera travel speed</label>
+        <input id="speed" type="range" min="0" max="1" step="0.001" value="0.5">
+        <span id="speedVal" class="mono"></span>
+      </div>
+      <div class="sep"></div>
+      <div class="ctlgroup"><label>steps</label>
+        <input id="stepsN" type="number" min="1" max="1000000" value="10">
+        <button class="toolbtn" id="btnSteps" title="Advance N simulation steps">Go</button>
+      </div>
+      <div class="ctlgroup"><label>to z</label>
+        <input id="targetZ" type="number" min="-0.9" max="1000" step="0.1" value="0">
+        <button class="toolbtn" id="btnRunZ" title="Evolve to target redshift via real integration">Run</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="errBar">
+    <b id="errKind">error</b><span id="errMsg"></span>
+    <button id="btnClearErr">Acknowledge</button>
+    <button id="btnRestore">Restore last valid state</button>
+    <button id="btnDismissErr">Hide</button>
+  </div>
+
+  <aside id="browser" aria-label="Explorer dock">
+    <div class="dock-tabs" role="tablist" aria-label="Explorer tools">
+      <button class="dock-tab" role="tab" id="tabObjects" aria-controls="objectsPanel" aria-selected="true">Objects</button>
+      <button class="dock-tab" role="tab" id="tabSimulation" aria-controls="simulationPanel" aria-selected="false" tabindex="-1">Simulation</button>
+      <span class="dock-spacer"></span>
+      <button class="icon-button" id="btnPinExplorer" title="Unpin Explorer; auto-hide outside focus" aria-label="Pin Explorer panel" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#pin" xlink:href="/icons.svg#pin"/></svg></button>
+      <button class="icon-button" id="btnHideExplorer" title="Close Explorer panel" aria-label="Close Explorer panel">×</button>
+    </div>
+    <section class="sect" id="objectsPanel" role="tabpanel" aria-labelledby="tabObjects">
+      <h3>Scene objects <button id="btnCollapseAll">Collapse all</button></h3>
+      <div id="tree"></div>
+      <div id="treeState" class="empty">Loading…</div>
+    </section>
+    <section class="sect" id="simulationPanel" role="tabpanel" aria-labelledby="tabSimulation" hidden>
+      <h3>Run status</h3>
+      <div class="kv" id="simkv"></div>
+      <p class="empty">Use Play, Step, or the advanced controls in the toolbar to evolve this run.</p>
+    </section>
+  </aside>
+  <div class="pane-splitter" id="splitLeft" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Explorer pane" aria-controls="browser" aria-valuemin="180" aria-valuemax="420" aria-valuenow="260"></div>
+
+  <div id="viewportWrap">
+    <canvas id="viewGpu" width="640" height="360" aria-hidden="true"></canvas>
+    <canvas id="view" width="640" height="360"></canvas>
+    <svg id="cross" viewBox="0 0 14 14"><path d="M7 0v14M0 7h14" stroke="#7ea8ff" stroke-width="1"
+      opacity=".6"/></svg>
+    <div id="viewStatus">connecting…</div>
+    <div id="hint"><span id="mouseHint">Click the view to look around · Esc releases pointer · drag fallback</span> |
+      WASD/QE · move | right-drag · pan | wheel or +/- · zoom | click · select |
+      G · approach | R · reset view | F · focus selection | B · previous view | T · domain | Space · play/pause | Shift+Space · step</div>
+  </div>
+
+  <div class="pane-splitter" id="splitRight" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Inspector pane" aria-controls="inspector" aria-valuemin="200" aria-valuemax="460" aria-valuenow="300"></div>
+  <aside id="inspector" aria-label="Inspector dock">
+    <div class="dock-tabs" role="tablist" aria-label="Inspector tools">
+      <button class="dock-tab" role="tab" id="tabProperties" aria-controls="propertiesPanel" aria-selected="true">Properties</button>
+      <button class="dock-tab" role="tab" id="tabPerformance" aria-controls="performancePanel" aria-selected="false" tabindex="-1">Performance</button>
+      <span class="dock-spacer"></span>
+      <button class="icon-button" id="btnPinInspector" title="Unpin Inspector; auto-hide outside focus" aria-label="Pin Inspector panel" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#pin" xlink:href="/icons.svg#pin"/></svg></button>
+      <button class="icon-button" id="btnHideInspector" title="Close Inspector panel" aria-label="Close Inspector panel">×</button>
+    </div>
+    <section class="sect" id="propertiesPanel" role="tabpanel" aria-labelledby="tabProperties">
+      <h3>Selected object</h3>
+      <div id="selBody" class="empty">Select an object in the viewport or Objects tab to inspect it.
+        Unplaced records have no navigation destination.</div>
+    </section>
+    <section class="sect" id="performancePanel" role="tabpanel" aria-labelledby="tabPerformance" hidden>
+      <h3>Render performance</h3>
+      <div class="kv" id="telem"></div>
+    </section>
+  </aside>
+
+  <footer id="status"></footer>
+</div>
+
+<div id="help">
+  <h3>Controls</h3>
+  <table>
+    <tr><td>W A S D</td><td>fly forward/left/back/right</td></tr>
+    <tr><td>Q / E</td><td>fly down / up</td></tr>
+    <tr><td>Shift / Ctrl</td><td>speed up / slow down</td></tr>
+    <tr><td>look</td><td>click the view and move the mouse; press Esc to release. Drag to look if pointer lock is blocked.</td></tr>
+    <tr><td>W A S D / Q E</td><td>move the camera forward, left, back, right, down, or up</td></tr>
+    <tr><td>right-drag</td><td>pan the view without rotating</td></tr>
+    <tr><td>wheel / pinch / + −</td><td>move the camera toward or away from the scene</td></tr>
+    <tr><td>click / tap</td><td>select object</td></tr>
+    <tr><td>G / ⇢ hold</td><td>approach selected</td></tr>
+    <tr><td>R</td><td>reset camera</td></tr>
+    <tr><td>F</td><td>focus selected</td></tr>
+    <tr><td>B</td><td>previous camera</td></tr>
+    <tr><td>T</td><td>domain boundary</td></tr>
+    <tr><td>Space</td><td>play / pause evolution</td></tr>
+    <tr><td>Shift+Space</td><td>advance one step</td></tr>
+  </table>
+</div>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="settings-head">
+    <div><h2 id="settingsTitle">Settings</h2><small style="color:var(--dim)">Interface preferences for this browser</small></div>
+    <button class="icon-button" id="btnCloseSettings" aria-label="Close settings" title="Close">×</button>
+  </div>
+  <div class="settings-body">
+    <section class="settings-group" aria-labelledby="settingsAppearance"><h3 id="settingsAppearance">Appearance</h3>
+      <div class="setting-row"><div><label for="prefCompact">Compact interface</label><small>Reduce spacing in object lists and panels.</small></div><input id="prefCompact" type="checkbox"></div>
+    </section>
+    <section class="settings-group" aria-labelledby="settingsNavigation"><h3 id="settingsNavigation">Navigation</h3>
+      <div class="setting-row"><div><label for="prefCrosshair">Center crosshair</label><small>Show the aim point used for center-screen selection.</small></div><input id="prefCrosshair" type="checkbox" checked></div>
+      <div class="setting-row"><div><label for="prefHints">Control hints</label><small>Show mouse and keyboard navigation help over the viewport.</small></div><input id="prefHints" type="checkbox" checked></div>
+    </section>
+    <section class="settings-group" aria-labelledby="settingsWorkspace"><h3 id="settingsWorkspace">Workspace</h3>
+      <div class="setting-row"><div><label for="prefRememberLayout">Remember workspace and panel layout</label><small>Keep your workspace, tabs, pane widths, pinned state, and open panels on this device.</small></div><input id="prefRememberLayout" type="checkbox" checked></div>
+    </section>
+  </div>
+  <div class="settings-foot"><button class="toolbtn" id="btnResetLayout">Reset workspace layout</button><button class="toolbtn" id="btnDoneSettings">Done</button></div>
+</dialog>
+<dialog id="commandDialog" aria-label="Command search">
+  <div class="settings-head"><h2>Run a command</h2><button class="icon-button" id="btnCloseCommands" aria-label="Close command search">×</button></div>
+  <div class="settings-body"><label for="commandSearch" class="empty">Search available actions</label><input id="commandSearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="commandResults" autocomplete="off" placeholder="Type a command…" style="width:100%;margin:8px 0 10px;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px">
+    <div id="commandResults" role="listbox" aria-label="Available commands"></div></div>
+</dialog>
+
+<script src="/webgl-scene-renderer.js"></script>
+<script src="/scene-renderer.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

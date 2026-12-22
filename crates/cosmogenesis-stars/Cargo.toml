@@ -1,0 +1,22 @@
+[package]
+name = "cosmogenesis-stars"
+description = "Deterministic criteria-based star formation, parametric stellar evolution tracks, remnants, and metal yield return for COSMOGENESIS (Phase 6 — simplified sub-grid/semi-analytic fidelity; NOT a stellar-structure solver)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cosmogenesis-core.workspace = true
+libm.workspace = true
+rand_chacha.workspace = true
+
+[dev-dependencies]
+
+[[test]]
+name = "stellar_populations"
+path = "../../tests/stars/stellar_populations.rs"

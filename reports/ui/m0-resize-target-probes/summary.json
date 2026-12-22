@@ -1,0 +1,14 @@
+{
+ "total": 1,
+ "passed": 0,
+ "results": [
+  {
+   "interaction": "i18_resize_projection_picking",
+   "pass": false,
+   "detail": "INCONCLUSIVE/FAIL: no same identity visible at both sizes; initial_dims={'w': 1001, 'h': 720, 'dpr': 1, 'cssW': 1350, 'cssH': 971, 'eventW': 640, 'eventH': 360, 'gpuW': 1001, 'gpuH': 720, 'drawW': 1001, 'drawH': 720, 'viewport': [0, 0, 1001, 720], 'backend': 'WebGL2', 'rendererW': 1001, 'rendererH': 720}; small_dims={'w': 960, 'h': 245, 'dpr': 1, 'cssW': 960, 'cssH': 245.421875, 'eventW': 640, 'eventH': 360, 'gpuW': 960, 'gpuH': 245, 'drawW': 960, 'drawH': 245, 'viewport': [0, 0, 960, 245], 'backend': 'WebGL2', 'rendererW': 960, 'rendererH': 245}; project_probe=[{'category': 'fof_halo', 'id': 1, 'results': [{'category': 'fof_halo', 'click_selects': None, 'depth_m': 1.0691501757060771e+24, 'height_px': 720.0, 'id': 1, 'visible': False, 'width_px': 1001.0, 'x_px': 3316.1277159080605, 'y_px': -354.2033126346779}, {'category': 'fof_halo', 'click_selects': None, 'depth_m': 1.0691501757060771e+24, 'height_px': 245.0, 'id': 1, 'visible': False, 'width_px': 960.0, 'x_px': 3180.3023049667713, 'y_px': -120.52751610485568}]}, {'category': 'fof_halo', 'id': 2, 'results': [{'category': 'fof_halo', 'click_selects': None, 'depth_m': 6.660435368646347e+23, 'height_px': 720.0, 'id': 2, 'visible': F",
+   "check_started_unix_s": 1797947900.4586473,
+   "check_ended_unix_s": 1797947904.311087,
+   "check_duration_s": 3.852
+  }
+ ]
+}

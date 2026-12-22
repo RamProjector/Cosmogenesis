@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/cosmogenesis-core",
+    "crates/cosmogenesis-matter",
+    "crates/cosmogenesis-cosmology",
+    "crates/cosmogenesis-storage",
+    "crates/cosmogenesis-initial-conditions",
+    "crates/cosmogenesis-gravity",
+    "crates/cosmogenesis-structure",
+    "crates/cosmogenesis-engine",
+    "crates/cosmogenesis-stars",
+    "crates/cosmogenesis-galaxies",
+    "crates/cosmogenesis-viz",
+    "crates/cosmogenesis-cli",
+    "crates/cosmogenesis-planetary",
+    "crates/cosmogenesis-geology",
+    "crates/cosmogenesis-universe",
+    "crates/cosmogenesis-viewer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85.1"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+clap = { version = "4.6", features = ["derive"] }
+cosmogenesis-core = { path = "crates/cosmogenesis-core", version = "0.1.0" }
+cosmogenesis-cosmology = { path = "crates/cosmogenesis-cosmology", version = "0.1.0" }
+cosmogenesis-engine = { path = "crates/cosmogenesis-engine", version = "0.1.0" }
+cosmogenesis-galaxies = { path = "crates/cosmogenesis-galaxies", version = "0.1.0" }
+cosmogenesis-gravity = { path = "crates/cosmogenesis-gravity", version = "0.1.0" }
+cosmogenesis-initial-conditions = { path = "crates/cosmogenesis-initial-conditions", version = "0.1.0" }
+cosmogenesis-matter = { path = "crates/cosmogenesis-matter", version = "0.1.0" }
+cosmogenesis-planetary = { path = "crates/cosmogenesis-planetary", version = "0.1.0" }
+cosmogenesis-stars = { path = "crates/cosmogenesis-stars", version = "0.1.0" }
+cosmogenesis-storage = { path = "crates/cosmogenesis-storage", version = "0.1.0" }
+cosmogenesis-structure = { path = "crates/cosmogenesis-structure", version = "0.1.0" }
+cosmogenesis-universe = { path = "crates/cosmogenesis-universe", version = "0.1.0" }
+libm = "0.2"
+rand_chacha = "0.10"
+rustfft = "6.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+sha2 = "0.10"
+thiserror = "2.0"
+toml = "1.2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"

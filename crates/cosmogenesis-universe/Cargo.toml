@@ -1,0 +1,30 @@
+[package]
+name = "cosmogenesis-universe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Multi-rate universe coupling: structure -> galaxies -> planets under the unified engine scheduler (Phase 9)."
+
+[dependencies]
+cosmogenesis-core.workspace = true
+cosmogenesis-cosmology.workspace = true
+cosmogenesis-structure.workspace = true
+cosmogenesis-galaxies.workspace = true
+cosmogenesis-planetary.workspace = true
+cosmogenesis-stars.workspace = true
+cosmogenesis-engine.workspace = true
+cosmogenesis-initial-conditions.workspace = true
+cosmogenesis-storage.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[[test]]
+name = "multi_rate_chain"
+path = "../../tests/universe/multi_rate_chain.rs"
+
+[dev-dependencies]
+toml.workspace = true
